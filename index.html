@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmileCare Dental | Dental Implant Consultations (Demo)</title>
+<meta name="description" content="Demo landing page for SmileCare Dental, a fictional dental clinic. Request a dental implant consultation.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#123B5D;--light:#EAF4FA;--accent:#2684C7;--accent-dark:#1A6BA5;--text:#3D5266;--line:#DCE7EF;--error:#B42318;--ok:#067647;--shadow:0 10px 30px rgba(18,59,93,.09);--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:#fff;line-height:1.65}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{color:var(--navy);line-height:1.18;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:800}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:600}
+a{color:var(--accent-dark)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:96px 0}
+.tint{background:var(--light)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:12px}
+.head{max-width:660px;margin:0 auto 52px;text-align:center}
+.head p:last-child{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;border:2px solid transparent;font:600 .98rem/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent-dark);color:#fff;box-shadow:0 8px 20px rgba(38,132,199,.28)}
+.btn-primary:hover{background:var(--navy)}
+.btn-outline{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-outline:hover{background:var(--navy);color:#fff}
+.btn[disabled]{opacity:.65;cursor:wait;transform:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:100;background:#fff;padding:10px 14px}
+.demo-bar{background:var(--navy);color:#fff;text-align:center;font-size:.8rem;padding:7px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.18rem;color:var(--navy);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--accent-dark);font-weight:500}
+.logo svg{width:36px;height:36px;flex:none}
+.links{display:flex;gap:24px;list-style:none}
+.links a{text-decoration:none;color:var(--navy);font-size:.92rem;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.active{border-bottom-color:var(--accent)}
+.nav .btn{min-height:44px;padding:10px 20px;font-size:.9rem}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--navy);font-size:1.3rem;cursor:pointer}
+
+/* hero */
+.hero{padding:72px 0 88px;background:linear-gradient(180deg,#fff,var(--light))}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero p.lead{font-size:1.15rem;margin:22px 0 32px;max-width:520px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.note{font-size:.82rem;margin-top:18px}
+.photo{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(145deg,#cfe6f4,#8dbfe0);aspect-ratio:4/4.3}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo small{position:absolute;right:12px;bottom:12px;background:rgba(18,59,93,.82);color:#fff;border-radius:999px;padding:3px 12px;font-size:.7rem}
+
+/* trust */
+.trust{padding:0;margin-top:-40px;position:relative}
+.trust ul{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.trust li{display:flex;gap:14px;align-items:center;padding:24px 28px;color:var(--navy);font-weight:600}
+.trust li+li{border-left:1px solid var(--line)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--light);display:grid;place-items:center;color:var(--accent-dark);flex:none}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 4px 16px rgba(18,59,93,.05);transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.art{background:var(--light);border-radius:14px;height:150px;display:grid;place-items:center;margin-bottom:22px;color:var(--accent-dark)}
+.art svg{height:105px;width:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin:10px 0 18px}
+@media(min-width:861px){.grid3 .card>h3+p{min-height:5em}}
+.card .btn{min-height:42px;padding:9px 20px;font-size:.9rem}
+.more{font-size:.93rem;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.more p{margin:0 0 8px}
+
+/* why */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.features h3{margin:14px 0 6px;font-size:1.02rem}
+.features p{font-size:.93rem}
+
+/* dentist */
+.doctor{display:grid;grid-template-columns:360px 1fr;gap:52px;align-items:center;background:#fff;border-radius:28px;padding:36px;box-shadow:var(--shadow)}
+.portrait{aspect-ratio:4/5;border-radius:var(--radius);box-shadow:none}
+.tag{display:inline-block;background:#FFF4DB;color:#7A4B00;border-radius:999px;padding:4px 13px;font-size:.74rem;font-weight:700;margin-bottom:14px}
+.doctor .qual{color:var(--accent-dark);font-weight:600;margin:6px 0 16px}
+.doctor .btn{margin-top:24px}
+
+.quote p{font-size:.98rem;margin:0 0 20px}
+.who{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:600;font-size:.9rem}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--light);display:grid;place-items:center}
+
+/* faq */
+.faq{max-width:800px;margin:auto}
+.faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff}
+.faq-item h3{font-size:1rem}
+.faq-item button{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;background:none;border:0;padding:20px 24px;font:inherit;color:var(--navy);cursor:pointer}
+.faq-item button::after{content:"+";font-size:1.4rem;line-height:1;color:var(--accent-dark)}
+.faq-item button[aria-expanded="true"]::after{content:"\2212"}
+.answer{padding:0 24px 20px}
+
+/* form */
+.consult{background:linear-gradient(150deg,var(--navy),#0C2A44);color:#D6E6F2}
+.consult h2{color:#fff}
+.consult .eyebrow{color:#8FCBF3}
+.consult-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.steps{list-style:none;margin-top:32px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;margin-bottom:18px}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.13);display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+form{background:#fff;color:var(--text);border-radius:24px;padding:36px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+label,legend{display:block;font-weight:600;color:var(--navy);font-size:.88rem;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;height:50px;border:1.5px solid #B9CCDA;border-radius:12px;padding:0 14px;font:inherit;font-size:1rem;color:var(--navy);background:#fff}
+[aria-invalid="true"]{border-color:var(--error)!important}
+.err{color:var(--error);font-size:.82rem;min-height:1em;margin-top:3px}
+fieldset{border:0}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;border:1.5px solid #B9CCDA;border-radius:999px;padding:9px 20px;margin:0;cursor:pointer}
+.radios label:has(:checked){border-color:var(--accent);background:var(--light)}
+input[type=radio],input[type=checkbox]{accent-color:var(--accent-dark);width:18px;height:18px;flex:none}
+.consent{display:flex;gap:12px;background:#F6FAFD;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;font-weight:400;font-size:.8rem;color:var(--text);cursor:pointer}
+.consent input{margin-top:3px}
+.consent strong{color:var(--navy);display:block;font-size:.86rem}
+.hp{position:absolute;left:-9999px}
+form .btn{width:100%;margin-top:20px;min-height:56px;font-size:1.05rem}
+.fine{font-size:.76rem;text-align:center;margin-top:12px}
+.status{border-radius:12px;padding:16px;margin-top:18px;font-size:.9rem}
+.status.success{background:#ECFDF3;color:var(--ok);border:1px solid #ABEFC6}
+.status.error{background:#FEF3F2;color:var(--error);border:1px solid #FECDCA}
+.status pre{white-space:pre-wrap;word-break:break-word;font-size:.72rem;background:#fff;color:var(--navy);padding:12px;border-radius:8px;margin-top:10px;max-height:280px;overflow:auto}
+
+footer{background:#fff;border-top:1px solid var(--line);padding:60px 0 28px;font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h3{font-size:.95rem;margin-bottom:12px}
+footer address{font-style:normal}
+.linkbtn{background:none;border:0;font:inherit;color:var(--accent-dark);cursor:pointer;text-decoration:underline;padding:0}
+.copy{border-top:1px solid var(--line);margin-top:36px;padding-top:22px;font-size:.8rem}
+dialog{margin:auto;width:min(620px,calc(100% - 32px));max-height:80vh;border:0;border-radius:var(--radius);padding:32px;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(12,42,68,.6)}
+dialog h3{margin:18px 0 6px}
+dialog .btn{margin-top:22px}
+
+@media(max-width:1060px){
+ .menu{display:block}
+ .nav .btn{margin-left:auto}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:6px;padding:16px 24px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);max-height:calc(100vh - 80px);overflow:auto}
+ .links.open{display:flex}
+}
+@media(max-width:860px){
+ section{padding:70px 0}
+ .hero{padding:44px 0 72px}
+ .hero-grid,.split,.consult-grid,.doctor,.grid3,.foot{grid-template-columns:1fr}
+ .trust{padding:0;margin-top:-36px}
+ .trust ul{grid-template-columns:1fr}
+ .trust li+li{border-left:0;border-top:1px solid var(--line)}
+ .portrait{max-width:340px;width:100%;margin:auto}
+ .hero-grid .photo,.split .photo{aspect-ratio:4/3.4;width:100%;max-width:620px;margin:auto}
+ .hero-grid{gap:36px}
+}
+@media(max-width:560px){
+ .fields,.features{grid-template-columns:1fr}
+ form,.doctor{padding:22px}
+ .actions .btn{width:100%}
+ .nav .btn{display:none}
+ .menu{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar">Demo website: SmileCare Dental is a fictional clinic. No information you enter is sent anywhere.</div>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#123B5D"/><path d="M13 10c3-1.6 5 .6 7 .6s4-2.2 7-.6c4 2.200 3 8 1.500 11-1.300 3-1.500 9.500-4 9.500-2.300 0-1.800-7-4.500-7s-2.200 7-4.500 7c-2.500 0-2.700-6.500-4-9.500C10 18 9 12.200 13 10Z" fill="#fff"/><path d="M14 16q6 5 12 0" fill="none" stroke="#2684C7" stroke-width="2" stroke-linecap="round"/></svg>
+      SmileCare <span>Dental</span>
+    </a>
+    <ul class="links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#implants">Dental Implants</a></li>
+      <li><a href="#why">Why Choose Us</a></li>
+      <li><a href="#dentist">Our Dentist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#consultation">Book Consultation</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776;</button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Dental implant consultations</p>
+      <h1>Restore Your Smile. Reclaim Your Confidence.</h1>
+      <p class="lead">Discover personalized dental implant consultation and explore options for restoring your smile with our dental care team.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#consultation">Book Free Consultation</a>
+        <a class="btn btn-outline" href="#implants">Explore Our Services</a>
+      </div>
+      <p class="note">Treatment suitability is determined by a dentist after an examination.</p>
+    </div>
+    <div class="photo">
+      <img class="fallback" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20440%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23EAF4FA%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%27160%27%20fill%3D%27%23d3e9f7%27%2F%3E%3Cpath%20d%3D%27M112%20210C96%2060%20304%2060%20288%20210l8%2070H104z%27%20fill%3D%27%235b4036%27%2F%3E%3Cpath%20d%3D%27M68%20440c0-105%2060-140%20132-140s132%2035%20132%20140z%27%20fill%3D%27%232684C7%27%2F%3E%3Crect%20x%3D%27176%27%20y%3D%27255%27%20width%3D%2748%27%20height%3D%2762%27%20rx%3D%2722%27%20fill%3D%27%23e9b796%27%2F%3E%3Cellipse%20cx%3D%27200%27%20cy%3D%27196%27%20rx%3D%2770%27%20ry%3D%2786%27%20fill%3D%27%23f3c7a6%27%2F%3E%3Cpath%20d%3D%27M128%20185c-4-105%20148-105%20144%200-40-8-70-28-86-56-10%2028-28%2046-58%2056z%27%20fill%3D%27%235b4036%27%2F%3E%3Cpath%20d%3D%27M160%20188q12-10%2024%200M216%20188q12-10%2024%200%27%20fill%3D%27none%27%20stroke%3D%27%23123B5D%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M164%20228q36%2046%2072%200z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23b4544d%27%20stroke-width%3D%275%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true">
+      <img class="real" src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=1075" data-backup="https://images.unsplash.com/photo-1621130668430-e7794ba3d9dd?fm=jpg&q=75&w=1000&auto=format&fit=crop" alt="Dentist and patient smiling during a dental checkup" width="1000" height="1075" fetchpriority="high">
+      <small>Stock photo, not a patient</small>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="What to expect">
+  <ul class="wrap">
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg></span>Experienced Dental Team</li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11Z"/></svg></span>Personalized Patient Care</li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 11h3l1.500-3 2 5 1.500-2h2"/></svg></span>Modern Dental Technology</li>
+  </ul>
+</section>
+
+<section id="implants">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Our services</p>
+      <h2>Dental implant options</h2>
+      <p>Every smile is different. A consultation helps you understand which approaches may be worth discussing.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="art"><svg viewBox="0 0 80 110" aria-hidden="true"><path d="M17 14c9-8 17 0 23 0s14-8 23 0c7 8 2 27-6 34H23c-8-7-13-26-6-34Z"/><path d="M33 50h14v9H33zM30 64h20M32 73h16M34 82h12M36 91h8M32 60l8 44 8-44"/></svg></div>
+        <h3>Single Dental Implant</h3>
+        <p>An option for replacing one missing tooth with an implant-supported crown.</p>
+        <button class="btn btn-outline learn" type="button" aria-expanded="false" aria-controls="m1">Learn More<span class="skip"> about single implants</span></button>
+        <div class="more" id="m1" hidden><p>A small post is placed in the jawbone and later supports a custom crown. Treatment usually takes several visits over a number of months.</p><a href="#consultation" data-service="Single Implant">Ask about this option &rarr;</a></div>
+      </article>
+      <article class="card">
+        <div class="art"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M15 20q20-12 40 0 20-12 40 0 20-12 40 0v30q-60 10-120 0ZM55 20v34M95 20v34M29 56v44m12-44v44M29 66h12M29 76h12M29 86h12M109 56v44m12-44v44M109 66h12M109 76h12M109 86h12"/></svg></div>
+        <h3>Multiple Dental Implants</h3>
+        <p>Options for replacing several missing teeth, including implant-supported bridges.</p>
+        <button class="btn btn-outline learn" type="button" aria-expanded="false" aria-controls="m2">Learn More<span class="skip"> about multiple implants</span></button>
+        <div class="more" id="m2" hidden><p>Depending on where teeth are missing, two or more implants may support a bridge, so each tooth may not need its own implant.</p><a href="#consultation" data-service="Multiple Implants">Ask about this option &rarr;</a></div>
+      </article>
+      <article class="card">
+        <div class="art"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M15 18c5 62 115 62 120 0M35 24c8 34 72 34 80 0M24 47l13-10M47 61l7-15M75 65V48M103 61l-7-15M126 47l-13-10"/><circle cx="37" cy="80" r="5"/><circle cx="62" cy="93" r="5"/><circle cx="88" cy="93" r="5"/><circle cx="113" cy="80" r="5"/></svg></div>
+        <h3>Full Mouth Dental Implants</h3>
+        <p>Implant-supported solutions for those missing most or all of their teeth.</p>
+        <button class="btn btn-outline learn" type="button" aria-expanded="false" aria-controls="m3">Learn More<span class="skip"> about full mouth implants</span></button>
+        <div class="more" id="m3" hidden><p>A full arch of teeth is supported by several implants. Fixed and removable designs exist, and a dentist can explain the trade-offs.</p><a href="#consultation" data-service="Full Mouth Implants">Ask about this option &rarr;</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="tint">
+  <div class="wrap split">
+    <div class="photo">
+      <img class="fallback" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20440%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23EAF4FA%27%2F%3E%3Crect%20y%3D%27330%27%20width%3D%27400%27%20height%3D%27110%27%20fill%3D%27%23cfe3f1%27%2F%3E%3Crect%20x%3D%2738%27%20y%3D%2750%27%20width%3D%27150%27%20height%3D%27170%27%20rx%3D%2710%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M113%2050v170M38%20135h150%27%20stroke%3D%27%23cfe3f1%27%20stroke-width%3D%278%27%2F%3E%3Cpath%20d%3D%27M305%200v70l-55%2040%27%20fill%3D%27none%27%20stroke%3D%27%23123B5D%27%20stroke-width%3D%279%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27120%27%20rx%3D%2736%27%20ry%3D%2720%27%20fill%3D%27%23123B5D%27%2F%3E%3Cpath%20d%3D%27M70%20250q10-25%2040%202l45%2045h105q40%200%2075-35%2022-8%2024%2014-30%2062-90%2062H145q-25%200-45-28z%27%20fill%3D%27%232684C7%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27336%27%20width%3D%2742%27%20height%3D%2752%27%20fill%3D%27%23123B5D%27%2F%3E%3Crect%20x%3D%27135%27%20y%3D%27385%27%20width%3D%27135%27%20height%3D%2720%27%20rx%3D%2710%27%20fill%3D%27%23123B5D%27%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true">
+      <img class="real" src="https://images.unsplash.com/photo-1643660527071-52e37cf7c7ea?fm=jpg&q=75&w=1000&auto=format&fit=crop" data-backup="https://images.unsplash.com/photo-1643660526741-094639fbe53a?fm=jpg&q=75&w=1000&auto=format&fit=crop" alt="Dental treatment room with a blue dental chair" width="900" height="970" loading="lazy">
+      <small>Stock photo</small>
+    </div>
+    <div>
+      <p class="eyebrow">Our approach</p>
+      <h2>Why choose SmileCare Dental?</h2>
+      <div class="features">
+        <div><span class="ico" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6Z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></span><h3>Experienced Dental Professionals</h3><p>A team that takes time to explain your options in plain language.</p></div>
+        <div><span class="ico" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><h3>Modern Dental Technology</h3><p>Digital tools that support careful examination and treatment planning.</p></div>
+        <div><span class="ico" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4ZM8 9h8M8 12h5"/></svg></span><h3>Personalized Consultation</h3><p>A conversation built around your goals, questions and timeline.</p></div>
+        <div><span class="ico" style="background:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 4 8 0M9 9h.01M15 9h.01"/></svg></span><h3>Patient-focused Approach</h3><p>You decide what is right for you, at a comfortable pace.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dentist">
+  <div class="wrap doctor">
+    <div class="photo portrait">
+      <img class="fallback" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20440%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23EAF4FA%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%27160%27%20fill%3D%27%23d3e9f7%27%2F%3E%3Cpath%20d%3D%27M112%20210C96%2060%20304%2060%20288%20210l8%2070H104z%27%20fill%3D%27%232f2a2a%27%2F%3E%3Cpath%20d%3D%27M68%20440c0-105%2060-140%20132-140s132%2035%20132%20140z%27%20fill%3D%27%23ffffff%27%2F%3E%3Crect%20x%3D%27176%27%20y%3D%27255%27%20width%3D%2748%27%20height%3D%2762%27%20rx%3D%2722%27%20fill%3D%27%23e9b796%27%2F%3E%3Cellipse%20cx%3D%27200%27%20cy%3D%27196%27%20rx%3D%2770%27%20ry%3D%2786%27%20fill%3D%27%23f3c7a6%27%2F%3E%3Cpath%20d%3D%27M128%20185c-4-105%20148-105%20144%200-40-8-70-28-86-56-10%2028-28%2046-58%2056z%27%20fill%3D%27%232f2a2a%27%2F%3E%3Cpath%20d%3D%27M160%20188q12-10%2024%200M216%20188q12-10%2024%200%27%20fill%3D%27none%27%20stroke%3D%27%23123B5D%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M164%20228q36%2046%2072%200z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23b4544d%27%20stroke-width%3D%275%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M168%20305l32%2048%2032-48%27%20fill%3D%27%23123B5D%27%2F%3E%3Cpath%20d%3D%27M150%20322c-8%2060%2024%2082%2044%2082%27%20fill%3D%27none%27%20stroke%3D%27%232684C7%27%20stroke-width%3D%277%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27404%27%20r%3D%2711%27%20fill%3D%27%23123B5D%27%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true">
+      <img class="real" src="https://images.pexels.com/photos/40436465/pexels-photo-40436465.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1000" alt="Smiling dentist in a white coat" width="800" height="1000" loading="lazy">
+      <small>Stock photo, not our dentist</small>
+    </div>
+    <div>
+      <span class="tag">FICTIONAL DEMO PROFILE</span>
+      <p class="eyebrow">Meet our dentist</p>
+      <h2>Dr. [Dentist Name]</h2>
+      <p class="qual">[Qualification, e.g. degree and dental school] &middot; [State license details]</p>
+      <p>This is placeholder text for a short introduction. Describe the dentist's approach to patient care, areas of interest and what patients can expect at their first visit. Replace it with verified information before publishing.</p>
+      <a class="btn btn-primary" href="#consultation">Request a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<section class="tint" aria-labelledby="t-head">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">FICTIONAL DEMO CONTENT</span>
+      <h2 id="t-head">Sample patient testimonials</h2>
+      <p>These examples show the layout only. They are not real patient reviews.</p>
+    </div>
+    <div class="grid3">
+      <figure class="card quote"><span class="tag">Sample, not a real review</span><blockquote><p>"The team walked me through my options clearly and answered every question without rushing me."</p></blockquote><figcaption class="who"><span class="avatar">A</span>Sample Patient A</figcaption></figure>
+      <figure class="card quote"><span class="tag">Sample, not a real review</span><blockquote><p>"Booking was simple, and I knew what to expect before I arrived for my first visit."</p></blockquote><figcaption class="who"><span class="avatar">B</span>Sample Patient B</figcaption></figure>
+      <figure class="card quote"><span class="tag">Sample, not a real review</span><blockquote><p>"The office felt calm and welcoming. I left with a written summary of what we discussed."</p></blockquote><figcaption class="who"><span class="avatar">C</span>Sample Patient C</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
+    <div class="faq">
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">What are dental implants?</button></h3><div class="answer" id="a1" role="region" aria-labelledby="q1" hidden>Dental implants are small posts, commonly made of titanium, placed in the jawbone to act as artificial tooth roots. They can support a crown, bridge or denture.</div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Who may be a candidate for dental implants?</button></h3><div class="answer" id="a2" role="region" aria-labelledby="q2" hidden>Adults with one or more missing teeth may be candidates. Gum health, jawbone, general health and habits such as smoking all matter, so only an examination by a dentist can determine suitability.</div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">How can I schedule a consultation?</button></h3><div class="answer" id="a3" role="region" aria-labelledby="q3" hidden>Complete the <a href="#consultation">consultation request form</a> or call the office. A request is not a confirmed appointment until the clinic confirms a time with you.</div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">What happens during an initial consultation?</button></h3><div class="answer" id="a4" role="region" aria-labelledby="q4" hidden>Typically you discuss your goals, have an examination and possibly imaging, and review potential options, timelines and costs. Details vary by patient.</div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">How can I contact the clinic?</button></h3><div class="answer" id="a5" role="region" aria-labelledby="q5" hidden>Use the form below, call (212) 555-0100 or email hello@smilecare.example. These are demo placeholders.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="consult" id="consultation">
+  <div class="wrap consult-grid">
+    <div>
+      <p class="eyebrow">Get started</p>
+      <h2>Request your implant consultation</h2>
+      <p style="margin-top:16px">Tell us how to reach you. Please don't include health, diagnosis or insurance information.</p>
+      <ol class="steps">
+        <li>Send your request using this short form.</li>
+        <li>Our team contacts you the way you prefer.</li>
+        <li>Choose a time and meet with the dentist.</li>
+      </ol>
+    </div>
+
+    <form id="leadForm" method="dialog" novalidate>
+      <div class="fields">
+        <div class="full"><label for="fullName">Full Name *</label><input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="80" required aria-describedby="fullName-err"><p class="err" id="fullName-err"></p></div>
+        <div><label for="email">Email Address *</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+        <div><label for="phone">Phone Number *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(212) 555-0123" maxlength="20" required aria-describedby="phone-err"><p class="err" id="phone-err"></p></div>
+        <fieldset class="full" id="contactSet" aria-describedby="contactMethod-err">
+          <legend>Preferred Contact Method *</legend>
+          <div class="radios">
+            <label><input type="radio" name="contactMethod" value="SMS"> SMS</label>
+            <label><input type="radio" name="contactMethod" value="Email"> Email</label>
+            <label><input type="radio" name="contactMethod" value="Phone"> Phone</label>
+          </div>
+          <p class="err" id="contactMethod-err"></p>
+        </fieldset>
+        <div class="full"><label for="service">Service Interest *</label>
+          <select id="service" name="service" required aria-describedby="service-err">
+            <option value="">Select an option</option>
+            <option value="Single Implant">Single Implant</option>
+            <option value="Multiple Implants">Multiple Implants</option>
+            <option value="Full Mouth Implants">Full Mouth Implants</option>
+            <option value="General Information">General Information</option>
+          </select><p class="err" id="service-err"></p></div>
+      </div>
+
+      <label class="consent" for="smsAppt">
+        <input type="checkbox" id="smsAppt">
+        <span><strong>Appointment text messages (optional)</strong><span id="apptText">I agree to receive text messages from SmileCare Dental about my consultation request and appointments at the number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase or care.</span></span>
+      </label>
+      <label class="consent" for="smsPromo">
+        <input type="checkbox" id="smsPromo">
+        <span><strong>Promotional text messages (optional)</strong><span id="promoText">I agree to receive recurring marketing text messages from SmileCare Dental, which may be sent using automated technology, at the number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase or care.</span></span>
+      </label>
+      <p class="fine">See our <button type="button" class="linkbtn" data-open="privacy">Privacy Policy</button> and <button type="button" class="linkbtn" data-open="terms">Terms &amp; Conditions</button>.</p>
+
+      <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <button class="btn btn-primary" type="submit" id="submitBtn">Request My Consultation</button>
+      <div id="status" role="status" aria-live="polite" tabindex="-1"></div>
+      <noscript><p class="status error">Please enable JavaScript to use this form, or call the office.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#home">SmileCare <span>Dental</span></a>
+        <p style="margin-top:12px;max-width:320px">Dental implant consultations with a patient-focused approach. Fictional demo clinic.</p>
+      </div>
+      <div>
+        <h3>Contact (placeholders)</h3>
+        <address>123 Example Street, Suite 100<br>Anytown, NY 00000, USA<br>Phone: (212) 555-0100<br>Email: hello@smilecare.example<br>Hours: [Office hours]</address>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p><button type="button" class="linkbtn" data-open="privacy">Privacy Policy</button></p>
+        <p><button type="button" class="linkbtn" data-open="terms">Terms &amp; Conditions</button></p>
+      </div>
+    </div>
+    <p class="copy">&copy; <span id="year"></span> SmileCare Dental (fictional). General information only, not medical advice. Results vary.</p>
+  </div>
+</footer>
+
+<dialog id="privacy" aria-label="Privacy Policy">
+  <h2>Privacy Policy</h2>
+  <p><strong>Sample text. Have a qualified attorney write the real policy.</strong></p>
+  <h3>What we collect</h3><p>Name, email, phone, contact preference, service interest and your text message choices with timestamps. Do not submit health information.</p>
+  <h3>How we use it</h3><p>To respond to your request and, only with your consent, to send text messages.</p>
+  <h3>Mobile information</h3><p>We do not sell or share mobile numbers or text messaging consent with third parties or affiliates for their marketing purposes.</p>
+  <h3>Your choices</h3><p>Reply STOP to any text, or contact us to access or delete your information.</p>
+  <form method="dialog" style="padding:0;box-shadow:none"><button class="btn btn-primary">Close</button></form>
+</dialog>
+<dialog id="terms" aria-label="Terms and Conditions">
+  <h2>Terms &amp; Conditions</h2>
+  <p><strong>Sample text. Have a qualified attorney write the real terms.</strong></p>
+  <h3>Website information</h3><p>Content is general and is not a diagnosis or treatment advice. Submitting the form does not create a dentist-patient relationship or confirm an appointment.</p>
+  <h3>Text messaging</h3><p>SmileCare Dental may send appointment or promotional texts according to the boxes you select. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Carriers are not liable for delayed or undelivered messages.</p>
+  <form method="dialog" style="padding:0;box-shadow:none"><button class="btn btn-primary">Close</button></form>
+</dialog>
+
+<script>
+/* ============ CONFIGURATION: edit only this block ============ */
+const CONFIG = {
+  DEMO_MODE: true,          // true = nothing leaves the browser
+  WEBHOOK_URL: "",          // paste your n8n webhook URL here
+  TIMEOUT_MS: 10000,
+  CONSENT_VERSION: "2026-12-demo-v3"   // change whenever the consent wording changes
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const year = $("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+/* Photos: try the backup URL, then show the built-in illustration */
+$$("img.real").forEach(img => {
+  const fail = () => {
+    const box = img.parentElement;
+    if (!box) return; // already removed: a second error signal is harmless
+    if (img.complete && img.naturalWidth) return;
+    if (img.dataset.backup) {
+      const next = img.dataset.backup;
+      delete img.dataset.backup;
+      img.src = next;
+      return;
+    }
+    const label = box.querySelector("small");
+    if (label) label.textContent = "Illustration (photo unavailable)";
+    img.remove();
+  };
+  img.addEventListener("error", fail);
+  if (img.complete && !img.naturalWidth) fail();
+});
+
+/* Navigation */
+const menuBtn = $(".menu"), links = $("#navLinks");
+function setMenu(open) {
+  if (!menuBtn || !links) return;
+  links.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+if (menuBtn && links) {
+  menuBtn.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+  links.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", e => { if (!e.target.closest("header")) setMenu(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && links.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+  });
+}
+
+/* Highlight the menu item for the section on screen */
+const navItems = links ? $$("a", links).map(a => ({ a, section: $(a.hash) })).filter(i => i.section) : [];
+function markActive() {
+  if (!navItems.length) return;
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  let current = navItems[0];
+  navItems.forEach(i => { if (i.section.getBoundingClientRect().top <= window.innerHeight * 0.45) current = i; });
+  if (atBottom) current = navItems[navItems.length - 1];
+  navItems.forEach(i => i.a.classList.toggle("active", i === current));
+}
+window.addEventListener("scroll", markActive, { passive: true });
+window.addEventListener("resize", markActive);
+markActive();
+
+/* Learn More and FAQ */
+function toggle(btn) {
+  const open = btn.getAttribute("aria-expanded") !== "true";
+  const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  if (!panel) return;
+  btn.setAttribute("aria-expanded", open);
+  panel.hidden = !open;
+}
+$$(".learn, .faq-item button").forEach(b => b.addEventListener("click", () => toggle(b)));
+$$("[data-service]").forEach(a => a.addEventListener("click", () => {
+  const select = $("#service");
+  if (!select) return;
+  select.value = a.dataset.service;
+  if (select.getAttribute("aria-invalid") === "true") validators.service();
+}));
+
+/* Legal dialogs */
+$$("[data-open]").forEach(b => b.addEventListener("click", () => {
+  const box = document.getElementById(b.dataset.open);
+  if (!box) return;
+  if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+}));
+
+/* Consent timestamps: recorded when the box is ticked, cleared when unticked */
+const consentTimes = { smsAppt: null, smsPromo: null };
+Object.keys(consentTimes).forEach(id => {
+  const box = document.getElementById(id);
+  if (!box) return;
+  box.checked = false; // never pre-checked, even after back navigation
+  box.addEventListener("change", () => {
+    consentTimes[id] = box.checked ? new Date().toISOString() : null;
+  });
+});
+
+/* Validation */
+const form = $("#leadForm"), statusBox = $("#status"), submitBtn = $("#submitBtn");
+const value = id => document.getElementById(id)?.value.trim() ?? "";
+const method = () => ($("input[name=contactMethod]:checked") || {}).value || "";
+
+function toE164(raw) {
+  if (!/^\+?[\d\s().-]+$/.test(raw)) return null;
+  let d = raw.replace(/\D/g, "");
+  if (d.length === 11 && d[0] === "1") d = d.slice(1);
+  else if (raw.startsWith("+")) return null;
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? "+1" + d : null;
+}
+function setError(name, msg) {
+  const out = $("#" + name + "-err");
+  if (out) out.textContent = msg;
+  const targets = name === "contactMethod" ? $$("input[name=contactMethod]") : [document.getElementById(name)].filter(Boolean);
+  targets.forEach(t => t.setAttribute("aria-invalid", !!msg));
+  return !msg;
+}
+const validators = {
+  fullName: () => setError("fullName", !/\p{L}.*\p{L}/u.test(value("fullName")) ? "Please enter your full name." : ""),
+  email: () => setError("email", /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(value("email")) ? "" : "Enter a valid email, like name@example.com."),
+  phone: () => setError("phone", toE164(value("phone")) ? "" : "Enter a 10-digit US phone number."),
+  contactMethod: () => setError("contactMethod", method() ? "" : "Choose how we should contact you."),
+  service: () => setError("service", value("service") ? "" : "Please choose a service.")
+};
+["fullName", "email", "phone", "service"].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("blur", () => { if (el.value) validators[id](); });
+  el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") validators[id](); });
+});
+$$("input[name=contactMethod]").forEach(r => r.addEventListener("change", validators.contactMethod));
+
+/* Duplicate protection (kept in memory only, cleared on page reload) */
+const sentRequests = new Set();
+const requestKey = p => [p.email, p.phone, p.serviceInterest].join("|");
+const newId = () => window.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
+let pending = null; // lets a retry of the same request reuse its ID
+
+/* Payload sent to n8n */
+function buildPayload() {
+  const appt = !!$("#smsAppt")?.checked, promo = !!$("#smsPromo")?.checked;
+  return {
+    fullName: value("fullName"),
+    email: value("email").toLowerCase(),
+    phone: toE164(value("phone")),
+    preferredContactMethod: method(),
+    serviceInterest: value("service"),
+    smsAllowed: { appointment: appt, promotional: promo }, // check before any SMS
+    consent: {
+      version: CONFIG.CONSENT_VERSION,
+      appointmentSms: { granted: appt, timestamp: consentTimes.smsAppt, disclosure: $("#apptText")?.textContent ?? "" },
+      promotionalSms: { granted: promo, timestamp: consentTimes.smsPromo, disclosure: $("#promoText")?.textContent ?? "" }
+    },
+    submittedAt: new Date().toISOString(),
+    pageUrl: location.origin + location.pathname,
+    source: "smilecare-implant-landing"
+  };
+}
+
+/* Submission: the only place that talks to a server */
+async function sendLead(payload) {
+  if (CONFIG.DEMO_MODE) {
+    await new Promise(r => setTimeout(r, 700));
+    if (payload.fullName.toLowerCase() === "test error") throw new Error("Simulated failure");
+    return;
+  }
+  if (!CONFIG.WEBHOOK_URL) throw new Error("WEBHOOK_URL is not set");
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS);
+  try {
+    const res = await fetch(CONFIG.WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+  } finally { clearTimeout(timer); }
+}
+
+function showStatus(type, message, payload) {
+  if (!statusBox) return;
+  statusBox.className = "status " + type;
+  statusBox.textContent = message;
+  if (payload) {
+    const d = document.createElement("details"), s = document.createElement("summary"), p = document.createElement("pre");
+    s.textContent = "View the demo data that would be sent";
+    p.textContent = JSON.stringify(payload, null, 2);
+    d.append(s, p);
+    statusBox.append(d);
+  }
+  statusBox.focus({ preventScroll: true });
+  statusBox.scrollIntoView({ block: "nearest" });
+}
+
+if (form && submitBtn) form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (submitBtn.disabled) return;
+  if (statusBox) { statusBox.className = ""; statusBox.textContent = ""; }
+  const results = Object.values(validators).map(v => v());
+  if (results.includes(false)) {
+    showStatus("error", "Please correct the highlighted fields.");
+    $('[aria-invalid="true"]', form)?.focus();
+    return;
+  }
+  if ($("#website")?.value) return; // spam bot filled the hidden field
+  const payload = buildPayload();
+  const key = requestKey(payload);
+  if (sentRequests.has(key)) {
+    showStatus("error", "You have already sent this request. There is no need to send it again.");
+    return;
+  }
+  if (pending?.key !== key) pending = { key, id: newId() };
+  payload.submissionId = pending.id; // n8n can use this to skip repeats
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+  try {
+    await sendLead(payload);
+    sentRequests.add(key);
+    pending = null;
+    const noText = payload.preferredContactMethod === "SMS" && !payload.smsAllowed.appointment
+      ? " You chose SMS without agreeing to appointment texts, so we will not text you. We will use email or phone instead." : "";
+    showStatus("success",
+      CONFIG.DEMO_MODE ? "Demo success: your request passed all checks. Nothing was sent or stored." + noText
+                       : "Thank you. We received your request and will be in touch." + noText,
+      CONFIG.DEMO_MODE ? payload : null);
+    form.reset();
+    consentTimes.smsAppt = consentTimes.smsPromo = null;
+  } catch (err) {
+    console.error(err.message); // never log form data
+    showStatus("error", "Sorry, your request could not be sent. Please try again or call (212) 555-0100.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Request My Consultation";
+  }
+});
+</script>
+</body>
+</html>
